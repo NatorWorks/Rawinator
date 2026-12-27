@@ -35,6 +35,8 @@ Rawinator entfernt Rauschen aus RAW-Fotos, bevor du sie entwickelst. Ein neurona
 
 Lade das passende Paket unter [Releases](https://github.com/NatorWorks/Rawinator/releases) herunter.
 
+**Windows 10 und 11** (64 Bit): `Rawinator-1.0.1-Setup.exe` herunterladen und starten. Meldet sich Windows mit „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Das Setup ist nicht signiert.
+
 **Linux Mint, Ubuntu, Debian** (Mint ab 21, Ubuntu ab 22.04, Debian ab 12)
 
 ```

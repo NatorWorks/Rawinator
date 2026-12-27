@@ -35,6 +35,8 @@ Rawinator removes noise from RAW photos before you develop them. A neural networ
 
 Download the package for your system from [Releases](https://github.com/NatorWorks/Rawinator/releases).
 
+**Windows 10 and 11** (64 bit): download and run `Rawinator-1.0.1-Setup.exe`. The setup is not signed: if Windows shows “Windows protected your PC”, choose “More info” and then “Run anyway”.
+
 **Linux Mint, Ubuntu, Debian** (Mint 21+, Ubuntu 22.04+, Debian 12+)
 
 ```

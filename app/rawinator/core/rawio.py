@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Sascha Pape
 # SPDX-License-Identifier: GPL-3.0-only
 """Reading RAW files: sensor data, colour information, metadata, embedded previews."""
-import os,threading,datetime
+import os,sys,threading,datetime
 import numpy as np,cv2,rawpy
 EXT={'.3fr','.ari','.arw','.bay','.cr2','.cr3','.crw','.dcr','.dng','.erf','.fff','.iiq','.k25','.kdc','.mef','.mos','.mrw','.nef','.nrw','.orf','.ori','.pef','.raf','.raw','.rw2','.rwl','.sr2','.srf','.srw','.x3f'}
 _exlock=threading.Lock()
@@ -16,6 +16,9 @@ def exif(path):
         import pyexiv2
         with _exlock:
             pyexiv2.set_log_level(4)
+            if sys.platform=='win32' and not path.isascii():     # Exiv2 kennt dort keine Umlaute im Pfad
+                with open(path,'rb') as f: im=pyexiv2.ImageData(f.read())
+                with im: return im.read_exif()
             with pyexiv2.Image(path) as im: return im.read_exif()
     except Exception: return {}
 

@@ -38,7 +38,7 @@ def best():
 class Net:
     def __init__(s,kind,dev):
         import ncnn
-        s.n=ncnn.Net(); o=s.n.opt; o.num_threads=max(1,len(os.sched_getaffinity(0))); o.use_vulkan_compute=dev>=0
+        s.n=ncnn.Net(); o=s.n.opt; o.num_threads=max(1,len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count() or 1); o.use_vulkan_compute=dev>=0
         o.use_bf16_storage=False; o.use_bf16_packed=False
         if dev>=0: s.n.set_vulkan_device(dev)
         b=os.path.join(DATA,kind)

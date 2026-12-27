@@ -8,3 +8,5 @@ training/dl/
 training/tenv/
 *.npy
 *.npz
+/build/
+/out/

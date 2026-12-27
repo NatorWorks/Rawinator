@@ -11,7 +11,7 @@ from .i18n import tr
 from .widgets import *
 from ..core import rawio,pipeline
 from ..core.engine import DATA
-CONF=os.path.join(os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config'),'rawinator')
+CONF=os.path.join((os.environ.get('APPDATA') if sys.platform=='win32' else os.environ.get('XDG_CONFIG_HOME')) or os.path.expanduser('~/.config'),'rawinator')
 class Worker(QObject):
     """one processing child process; restarts itself after a crash"""
     event=Signal(dict); died=Signal()
@@ -48,6 +48,15 @@ class Thumbs(QThread):
             inf['big']=big; s.got.emit(p,q,inf)
     def stop(s): s.m.lock(); s.end=True; s.c.wakeAll(); s.m.unlock(); s.wait(4000)
 EDITORS=[('darktable','darktable'),('rawtherapee','RawTherapee'),('ART','ART'),('digikam','digiKam'),('gimp','GIMP'),('krita','Krita'),('illuminator','Illuminator'),('alignator','Alignator')]
+def find_editor(ex):
+    """Pfad des Programms oder None. Unter Windows stehen Fotoprogramme nicht im Suchpfad, daher auch in den Programmordnern suchen."""
+    f=shutil.which(ex)
+    if f or sys.platform!='win32': return f and (f if sys.platform=='win32' else ex)
+    import glob
+    for r in(os.environ.get('ProgramFiles'),os.path.join(os.environ.get('LOCALAPPDATA') or '','Programs')):
+        for m in('%s*/bin/%s.exe','%s*/%s.exe','%s*/*/%s.exe'):
+            l=glob.glob(os.path.join(r or '',m%(ex,ex)))
+            if l: return sorted(l)[-1]
 def load(f,d):
     try: return json.load(open(os.path.join(CONF,f)))
     except Exception: return d
@@ -77,7 +86,8 @@ class Main(QMainWindow):
         s.bar=QFrame(objectName='bottom'); L.addWidget(s.bar); bl=QHBoxLayout(s.bar); bl.setContentsMargins(14,8,12,8); s.stat=QLabel(); bl.addWidget(s.stat); s.prog=QProgressBar(); s.prog.setTextVisible(False); s.prog.setRange(0,1000); bl.addWidget(s.prog,100); s.eta=QLabel(); s.eta.setProperty('dim','1'); bl.addWidget(s.eta); s.stop=QPushButton(tr('Abbrechen')); s.stop.clicked.connect(s.cancel); bl.addWidget(s.stop); bl.addStretch(); s.of=QPushButton(tr('Ordner öffnen')); s.of.clicked.connect(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(s.done[-1])))); bl.addWidget(s.of)
         s.ow=QPushButton(tr('Öffnen mit')); mm=QMenu(s.ow); s.ow.setMenu(mm); bl.addWidget(s.ow)
         for ex,nm in EDITORS:
-            if shutil.which(ex): mm.addAction(nm,lambda ex=ex:s.launch(ex))
+            ex=find_editor(ex)
+            if ex: mm.addAction(nm,lambda ex=ex:s.launch(ex))
         s.hasEd=bool(mm.actions()); s.film.setVisible(s.model.rowCount()>0); s.barMode('none' if not s.cur else 'run'); m.addWidget(s.panel()); s.updateBtn(); s.fitB.setEnabled(s.model.rowCount()>0)
     def panel(s):
         f=QFrame(objectName='panel'); f.setFixedWidth(322); v=QVBoxLayout(f); v.setContentsMargins(0,0,0,14); a=QScrollArea(); a.setWidgetResizable(True); a.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); v.addWidget(a,1); w=QWidget(); a.setWidget(w); l=QVBoxLayout(w); l.setContentsMargins(18,14,18,10); l.setSpacing(7)
