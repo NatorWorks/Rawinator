@@ -297,6 +297,6 @@ class Main(QMainWindow):
 def run(a):
     QApplication.setApplicationName(APP); QApplication.setApplicationVersion(VERSION); QGuiApplication.setDesktopFileName(ID); q=QApplication([APP]); q.setStyle('Fusion'); p=QPalette()
     for r,c in((QPalette.Window,BG),(QPalette.WindowText,TXT),(QPalette.Base,'#17191c'),(QPalette.AlternateBase,PANEL),(QPalette.Text,TXT),(QPalette.Button,'#2c3036'),(QPalette.ButtonText,TXT),(QPalette.Highlight,'#8a5c17'),(QPalette.HighlightedText,'#ffffff'),(QPalette.ToolTipBase,'#0f1113'),(QPalette.ToolTipText,TXT),(QPalette.PlaceholderText,DIM)): p.setColor(r,QColor(c))
-    q.setPalette(p); q.setStyleSheet(QSS); q.setWindowIcon(QIcon(os.path.join(DATA,'rawinator.svg'))); w=Main([x for x in a if not x.startswith('-')]); w.show()
+    q.setPalette(p); q.setStyleSheet(QSS); q.setWindowIcon(QIcon(os.path.join(DATA,'rawinator.svg'))); w=Main([x for x in a if not x.startswith('-')]); w.showMaximized()
     if os.environ.get('RAWINATOR_TEST'): exec(open(os.environ['RAWINATOR_TEST']).read(),dict(w=w,q=q))
     return q.exec()

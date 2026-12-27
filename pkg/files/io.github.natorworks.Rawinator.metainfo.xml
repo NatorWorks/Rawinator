@@ -25,5 +25,5 @@
   <url type="bugtracker">https://github.com/NatorWorks/Rawinator/issues</url>
   <url type="vcs-browser">https://github.com/NatorWorks/Rawinator</url>
   <content_rating type="oars-1.1"/>
-  <releases><release version="1.0.0" date="2026-12-26"><description><p>First release.</p><p xml:lang="de">Erste Version.</p></description></release></releases>
+  <releases><release version="1.0.1" date="2026-12-27"/><release version="1.0.0" date="2026-12-26"><description><p>First release.</p><p xml:lang="de">Erste Version.</p></description></release></releases>
 </component>

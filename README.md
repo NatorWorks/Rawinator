@@ -38,13 +38,13 @@ Download the package for your system from [Releases](https://github.com/NatorWor
 **Linux Mint, Ubuntu, Debian** (Mint 21+, Ubuntu 22.04+, Debian 12+)
 
 ```
-sudo apt install ./rawinator_1.0.0_amd64.deb
+sudo apt install ./rawinator_1.0.1_amd64.deb
 ```
 
 **Fedora**
 
 ```
-sudo dnf install ./rawinator-1.0.0-1.x86_64.rpm
+sudo dnf install ./rawinator-1.0.1-1.x86_64.rpm
 ```
 
 Uninstall: `sudo apt remove rawinator` or `sudo dnf remove rawinator`

@@ -1,6 +1,6 @@
 #!/bin/bash
 # builds .deb (Mint, Ubuntu, Debian) and .rpm (Fedora) from app/ + bundled runtime
-set -e; cd "$(dirname "$0")"; V=1.0.0; ID=io.github.natorworks.Rawinator; R=root; rm -rf $R out; mkdir -p $R/usr/{bin,lib/rawinator/app,share/{applications,metainfo,icons/hicolor/scalable/apps,nemo/actions,man/man1,doc/rawinator}} out
+set -e; cd "$(dirname "$0")"; V=1.0.1; ID=io.github.natorworks.Rawinator; R=root; rm -rf $R out; mkdir -p $R/usr/{bin,lib/rawinator/app,share/{applications,metainfo,icons/hicolor/scalable/apps,nemo/actions,man/man1,doc/rawinator}} out
 cp -a rt/python rt/site $R/usr/lib/rawinator/; cp -a ../app/rawinator $R/usr/lib/rawinator/app/; find $R -name __pycache__ -prune -exec rm -rf {} +
 printf '../../../../site\n../../../../app\n' > $R/usr/lib/rawinator/python/lib/python3.12/site-packages/rawinator.pth
 $R/usr/lib/rawinator/python/bin/python3.12 -m compileall -q -j2 --invalidation-mode unchecked-hash -s $PWD/$R $R/usr/lib/rawinator >/dev/null 2>&1 || true
@@ -33,6 +33,7 @@ Description: AI denoising and lens corrections for RAW photos
  and demosaics in one step on any Vulkan graphics card (Intel, AMD, NVIDIA).
  It writes linear DNG, 16-bit TIFF and JPEG files with full metadata.
 X
+for s in postinst postrm; do { echo "#!/bin/sh"; cat schreibtisch.sh; } > $R/DEBIAN/$s; chmod 755 $R/DEBIAN/$s; done  # Symbol auf dem Schreibtisch
 dpkg-deb --root-owner-group -Zxz -z6 --build $R out/rawinator_${V}_amd64.deb >/dev/null; rm -rf $R/DEBIAN
 # --- rpm
 mkdir -p rpm; cat > rpm/r.spec <<X
@@ -66,5 +67,6 @@ mkdir -p %{buildroot}; cp -a $PWD/$R/usr %{buildroot}/
 /usr/share/man/man1/rawinator.1.gz
 /usr/share/doc/rawinator
 X
+{ echo %post; cat schreibtisch.sh; echo %postun; cat schreibtisch.sh; } >> rpm/r.spec
 rpmbuild -bb --target x86_64 --define "_topdir $PWD/rpm" --define "_rpmfilename rawinator-$V-1.x86_64.rpm" rpm/r.spec >rpm/log 2>&1 || { tail -20 rpm/log; exit 1; }
 mv rpm/RPMS/*.rpm out/; ls -la out
