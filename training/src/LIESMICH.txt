@@ -1,0 +1,17 @@
+Rawinator-KI weitertrainieren (NVIDIA-Karte mit CUDA empfohlen; AMD mit PyTorch-ROCm geht ebenso)
+
+Ordner anlegen:  training/src (diese Skripte)   training/dl (eigene RAW-Fotos)   training/*.pt
+  cd training && python3 -m venv tenv && tenv/bin/pip install torch numpy opencv-python-headless rawpy scipy pyexiv2 imagecodecs onnx pnnx
+  tenv/bin/python src/catalog.py            RAW-Dateien erfassen (niedrige ISO = saubere Vorlagen, ab ISO 800 = echtes Rauschen)
+  cd src
+  ../tenv/bin/python prep.py                Trainingsausschnitte aus RAWs und Fotos schneiden
+  ../tenv/bin/python prep2.py               weitere Ausschnitte aus Hintergrundbildern
+  ../tenv/bin/python prep3.py               Testmuster, Sterne, echte High-ISO-Ausschnitte (braucht base.pt, siehe unten)
+  ../tenv/bin/python train.py --init ../bayer_final.pt --out ../neu --steps 100000 --bs 16 --lr 5e-5
+  ../tenv/bin/python train.py --kind rgb --init ../rgb_final.pt --out ../neu_rgb --steps 60000 --bs 16 --lr 5e-5     (Fuji X-Trans)
+  ../tenv/bin/python export.py ../neu/last.pt /ausgabe/bayer 128
+Danach bayer.ncnn.param / bayer.ncnn.bin als bayer.param / bayer.bin nach /usr/lib/rawinator/app/rawinator/data kopieren.
+
+base.pt entsteht aus dem Okeinla-Modell der darktable-ai-Release 5.8.0 mit nafnet.load_okeinla().
+prep3.py enthaelt feste Dateinamen der zurueckgehaltenen Testbilder (HOLD), prep.py die der Validierung (VAL).
+Nach jeder Auswertung zeigt train.py PSNR-Werte fuer fuenf ISO-Stufen. Nur uebernehmen, wenn sie steigen.

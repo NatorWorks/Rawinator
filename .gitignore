@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+pkg/rt/
+pkg/root/
+pkg/out/
+pkg/rpm/
+training/dl/
+training/tenv/
+*.npy
+*.npz

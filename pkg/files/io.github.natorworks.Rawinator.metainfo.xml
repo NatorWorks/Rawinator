@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.natorworks.Rawinator</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Rawinator</name>
+  <summary>AI denoising and lens corrections for RAW photos</summary>
+  <summary xml:lang="de">KI-Entrauschung und Objektivkorrekturen für RAW-Fotos</summary>
+  <developer id="io.github.natorworks"><name>Sascha Pape</name></developer>
+  <description>
+    <p>Rawinator prepares RAW photos before you edit them. A neural network removes noise and demosaics the sensor data in one step, on any Vulkan graphics card from Intel, AMD or NVIDIA.</p>
+    <p xml:lang="de">Rawinator bereitet RAW-Fotos vor der Bearbeitung auf. Ein neuronales Netz entfernt das Rauschen und setzt die Sensordaten in einem Schritt zum Farbbild zusammen, auf jeder Vulkan-Grafikkarte von Intel, AMD oder NVIDIA.</p>
+    <ul>
+      <li>Linear DNG, 16-bit TIFF and JPEG output with metadata</li>
+      <li xml:lang="de">Ausgabe als lineares DNG, TIFF mit 16 Bit und JPEG samt Metadaten</li>
+      <li>Distortion, vignetting and colour fringe correction for more than 1,500 lenses</li>
+      <li xml:lang="de">Korrektur von Verzeichnung, Vignettierung und Farbsäumen für über 1.500 Objektive</li>
+      <li>Batch processing and before/after comparison at 100 %</li>
+      <li xml:lang="de">Stapelverarbeitung und Vorher-Nachher-Vergleich bei 100 %</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.natorworks.Rawinator.desktop</launchable>
+  <provides><binary>rawinator</binary></provides>
+  <url type="homepage">https://github.com/NatorWorks/Rawinator</url>
+  <url type="bugtracker">https://github.com/NatorWorks/Rawinator/issues</url>
+  <url type="vcs-browser">https://github.com/NatorWorks/Rawinator</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0.0" date="2026-12-26"><description><p>First release.</p><p xml:lang="de">Erste Version.</p></description></release></releases>
+</component>

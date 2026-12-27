@@ -1,0 +1,29 @@
+Rawinator
+© 2026 Sascha Pape. Freie Software unter der GNU General Public License, Version 3 (GPL-3.0-only).
+Rawinator is free software under the GNU General Public License, version 3 only (GPL-3.0-only).
+
+Neuronales Netz / neural network
+- Architektur: NAFNet, © 2022 megvii-model (MIT-Lizenz)
+- Ausgangsgewichte: Okeinla 1.0, © Ayeda Okambawa (GPL-3.0-only),
+  https://github.com/AyedaOk/okeinla, trainiert mit RawNIND (Benoit Brummer und
+  Christophe De Vleeschouwer, UCLouvain) und dem Okeinla-Datensatz (beide CC BY-SA 4.0)
+- Verändert für Rawinator im Dezember 2026: gate/lin-Schicht ergänzt, weitertrainiert,
+  zusätzliches Netz für X-Trans. Die Gewichte stehen ebenfalls unter GPL-3.0-only.
+- Für Rawinator weitertrainiert mit eigenem Rauschmodell, RAW-Aufnahmen von über
+  40 Kameras (u. a. metadata-extractor-images, darktable) und freien Hintergrundbildern
+  aus Ubuntu, elementary OS, MATE, Budgie, GNOME und KDE
+
+Objektivdaten / lens data
+- Lensfun-Datenbank, CC BY-SA 3.0, https://lensfun.github.io
+  (Dateiformat von Version 2 nach Version 1 umgewandelt; die Dateien bleiben CC BY-SA 3.0)
+
+Bibliotheken / libraries
+- Qt, PySide6 und Lensfun (LGPL-3.0), LibRaw (LGPL-2.1), Exiv2 (GPL-2.0-or-later),
+  pyexiv2 (GPL-3.0), ncnn, NumPy und imagecodecs (BSD-3), OpenCV (Apache-2.0),
+  rawpy und lensfunpy (MIT), Python (PSF) und weitere
+- Vollständige Liste und Lizenztexte / full list and license texts:
+  /usr/share/doc/rawinator
+- Quelltexte / sources: https://github.com/NatorWorks/Rawinator
+
+Rawinator steht in keiner Verbindung zu DxO, Adobe oder einem Kamerahersteller.
+Rawinator is not affiliated with DxO, Adobe or any camera manufacturer.

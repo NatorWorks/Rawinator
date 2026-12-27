@@ -1,0 +1,10 @@
+[Nemo Action]
+Name=Denoise with Rawinator
+Name[de]=Mit Rawinator entrauschen
+Comment=Open the selected RAW photos in Rawinator
+Comment[de]=Ausgewählte RAW-Fotos in Rawinator öffnen
+Exec=rawinator %F
+Icon-Name=io.github.natorworks.Rawinator
+Selection=notnone
+Extensions=arw;cr2;cr3;crw;dng;nef;nrw;orf;raf;rw2;rwl;pef;srw;x3f;3fr;iiq;ARW;CR2;CR3;CRW;DNG;NEF;NRW;ORF;RAF;RW2;RWL;PEF;SRW;X3F;3FR;IIQ;
+Quote=double
